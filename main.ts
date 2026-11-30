@@ -9,9 +9,13 @@ const alibi =
   "Recovery is scheduled for Monday 9 AM, right after the part " +
   "where you forgive me.";
 
+// The gate allows 1 to 160 UTF-8 characters, one line, not blank.
+const MIN_CHARS = 1;
+const MAX_CHARS = 160;
+
 const chars = [...alibi].length;
-if (chars < 1 || chars > 160) {
-  throw new Error(`alibi must be 1-160 characters, got ${chars}`);
+if (chars < MIN_CHARS || chars > MAX_CHARS) {
+  throw new Error(`alibi must be ${MIN_CHARS}-${MAX_CHARS} characters, got ${chars}`);
 }
 if (alibi.includes("\n")) {
   throw new Error("alibi must be a single line");
